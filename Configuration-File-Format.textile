@@ -23,8 +23,8 @@ h3. <code><season></code>
 The <code>season</code> element specifies the results data for a single season of a single division.  The <code>input</code> attribute specifies the path to an RLT file containing the results for this season.  The <code>output</code> attribute specifies a relative directory (below the output root specified by the <code><config></code> element) to receive the output generated for this season.
 
 There are also a number of optional boolean attributes for a season (all of these attributes default to false if not specied):
-* <code>aggregated</code> Set to true when a data set is made up from multiple seasons of the same division (e.g. an all-time Premier League table).  Provides a hint to templates so that the layout can be optimised for this type of dataset.
-* <code>collated</code>  Set to true when a data set is made up from seasons from different divisions (e.g. a 2009/10 all-England table).  Provides a hint to templates so that the layout can be optimised for this type of dataset.
+* <code>aggregated</code> Set to true when a dataset is made up from multiple seasons of the same division (e.g. an all-time Premier League table).  Provides a hint to templates so that the layout can be optimised for this type of dataset.
+* <code>collated</code>  Set to true when a dataset is made up from seasons from different divisions (e.g. a 2009/10 all-England table).  Provides a hint to templates so that the layout can be optimised for this type of dataset.
 * <code>archive</code> Set to true when the season is not the current season. Prevents generation of form tables and current sequences (these are only meaningful in the present, not for historical seasons).
 * <code>scorers</code> Set to true when the data file contains complete goal-scorer information for the season, otherwise goal-scorers will be omitted from all results and top scorer statistics will not be generated.
 * <code>neutral</code> Set to true when the distinction between home and away fixtures is not meaningful. Prevents the generation of separate home and away tables.
