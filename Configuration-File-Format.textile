@@ -1,0 +1,30 @@
+The Anorak configuration file is an XML file that describes the structure of one or more leagues and that specifies options that control the generation of HTML pages.  This format is still evolving and is subject to change.
+
+h2. Example
+
+<script src="http://gist.github.com/447290.js?file=sample-config.xml"></script>
+
+h2. Configuration Elements
+
+h3. <code><config></code>
+
+The root element of the XML file is the <code><config></code> element.  It has two mandatory attributes:  <code>output</code> specifies the path (relative or absolute) to the directory in which HTML output will be generated, and <code>templates</code> specifies the location of the Anorak HStringTemplate templates to use.  The <code><config></code> element contains one or more <code><league></code> elements.
+
+h3. <code><league></code>
+
+The <code><league></code> element groups together one or more divisions. There is one mandatory attribute, <code>name</code>, which provides a label for the league system.
+
+h3. <code><division></code>
+
+The <code><division></code> element represents a single grouping of teams that compete against each other over the course of a league season.  It has one mandatory attribute, <code>name</code>, which specifies the name of the division.  The <code><division></code> element contains one or more <code><season></code> elements representing current and/or previous seasons of this division.
+
+h3. <code><season></code>
+
+The <code>season</code> element specifies the results data for a single season of a single division.  The <code>input</code> attribute specifies the path to an RLT file containing the results for this season.  The <code>output</code> attribute specifies a relative directory (below the output root specified by the <code><config></code> element) to receive the output generated for this season.
+
+There are also a number of optional boolean attributes for a season (all of these attributes default to false if not specied):
+* <code>aggregated</code> Set to true when a data set is made up from multiple seasons of the same division (e.g. an all-time Premier League table).  Provides a hint to templates so that the layout can be optimised for this type of dataset.
+* <code>collated</code>  Set to true when a data set is made up from seasons from different divisions (e.g. a 2009/10 all-England table).  Provides a hint to templates so that the layout can be optimised for this type of dataset.
+* <code>archive</code> Set to true when the season is not the current season. Prevents generation of form tables and current sequences (these are only meaningful in the present, not for historical seasons).
+* <code>scorers</code> Set to true when the data file contains complete goal-scorer information for the season, otherwise goal-scorers will be omitted from all results and top scorer statistics will not be generated.
+* <code>neutral</code> Set to true when the distinction between home and away fixtures is not meaningful. Prevents the generation of separate home and away tables.
