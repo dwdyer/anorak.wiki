@@ -1,30 +1,6 @@
 The "RLT data file format":https://fsa.dev.java.net/dataformat.html for football results is specified by the "Football Statistics Applet":https://fsa.dev.java.net (FSA).  Anorak supports all data files accepted by FSA (though some options are ignored).  Additionally, Anorak extends the format in a number of ways, principally by supporting the inclusion of goal-scorer information.  This page describes the extended RLT format.
 
-h2. Results Records
-
-h3. Without Goal-Scorer Information
-
-Each result is made up of a number of fields separated by the | character (ASCII code 124).  The first field is the date (in DDMMYYYY format with no separators). The second field is the name of the home team, the third field is the number of goals scored by the home team, the fourth field is the name of the away team and the fifth field is the away team's score.
-
-<pre>15082009|Aston Villa|0|Wigan Athletic|2</pre>
-
-Note that there are no separators at the beginning or the end of the line and there are no spaces except where these occur within team names. 
-
-Each occurrence of a particular team name must be entered identically (including capitalisation and spaces).  "QPR" for example is not the same as "Queens Park Rangers", and "Liverpool" is not the same as "LIVERPOOL".  If teams' names are entered differently they will be treated as different teams and as a result the statistics will be incorrect.
-
-h3. With Goal-Scorer Information
-
-<pre>15082009|Aston Villa|0|Wigan Athletic|2[Hugo Rodallega31,Jason Koumas56]</pre>
-
-If goal-scorer information is being tracked it should be entered in square brackets immediately after a team's score (there are no spaces and no additional pipe separators).  A goal-scorer entry consists of the player's name and the minute of the match in which they scored (1-90).  First-half injury time is always the 45th minute, regardless of how many minutes are played, and second-half injury time is always the 90th minute. Multiple goal-scorers should be separated by commas.  There should be no spaces between goal-scorers or between player names and minutes. If a player scores more than one goal they must be entered more than once.
-
-h4. Penalties and Own Goals
-
-Penalties are indicated by appending a lower case 'p' immediately after the minute the goal was scored.  Likewise, own goals are indicated by a lower case "o".
-
-<pre>29082009|Manchester United|2[Wayne Rooney59p,Abou Diaby64o]|Arsenal|1[Andrei Arshavin40]</pre>
-
-h2. Other RLT Records
+h2. RLT Directives and Metadata Records
 
 RLT is an ASCII text format that consists of a series of pipe-delimited records, one per line.
 
@@ -62,3 +38,27 @@ h3. Comments
 Comments begin with a hash character and continue until the end of the line.
 
 <pre># This is a comment.</pre>
+
+h2. Results Records
+
+h3. Without Goal-Scorer Information
+
+Each result is made up of a number of fields separated by the | character (ASCII code 124).  The first field is the date (in DDMMYYYY format with no separators). The second field is the name of the home team, the third field is the number of goals scored by the home team, the fourth field is the name of the away team and the fifth field is the away team's score.
+
+<pre>15082009|Aston Villa|0|Wigan Athletic|2</pre>
+
+Note that there are no separators at the beginning or the end of the line and there are no spaces except where these occur within team names. 
+
+Each occurrence of a particular team name must be entered identically (including capitalisation and spaces).  "QPR" for example is not the same as "Queens Park Rangers", and "Liverpool" is not the same as "LIVERPOOL".  If teams' names are entered differently they will be treated as different teams and as a result the statistics will be incorrect.
+
+h3. With Goal-Scorer Information
+
+<pre>15082009|Aston Villa|0|Wigan Athletic|2[Hugo Rodallega31,Jason Koumas56]</pre>
+
+If goal-scorer information is being tracked it should be entered in square brackets immediately after a team's score (there are no spaces and no additional pipe separators).  A goal-scorer entry consists of the player's name and the minute of the match in which they scored (1-90).  First-half injury time is always the 45th minute, regardless of how many minutes are played, and second-half injury time is always the 90th minute. Multiple goal-scorers should be separated by commas.  There should be no spaces between goal-scorers or between player names and minutes. If a player scores more than one goal they must be entered more than once.
+
+h4. Penalties and Own Goals
+
+Penalties are indicated by appending a lower case 'p' immediately after the minute the goal was scored.  Likewise, own goals are indicated by a lower case "o".
+
+<pre>29082009|Manchester United|2[Wayne Rooney59p,Abou Diaby64o]|Arsenal|1[Andrei Arshavin40]</pre>
