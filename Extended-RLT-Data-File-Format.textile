@@ -1,4 +1,4 @@
-The "RLT data file format":http://dwdyer.github.com/fsa/dataformat.html for football results is specified by the "Football Statistics Applet":http://dwdyer.github.com/fsa/ (FSA).  Anorak supports all data files accepted by FSA (though some options are ignored).  Additionally, Anorak extends the format in a number of ways, principally by supporting the inclusion of goal-scorer information.  This page describes the extended RLT format.
+The "RLT data file format":http://dwdyer.github.io/fsa/dataformat.html for football results is specified by the "Football Statistics Applet":http://dwdyer.github.io/fsa/ (FSA).  Anorak supports all data files accepted by FSA (though some options are ignored).  Additionally, Anorak extends the format in a number of ways, principally by supporting the inclusion of goal-scorer information.  This page describes the extended RLT format.
 
 h2. RLT Directives and Metadata Records
 
