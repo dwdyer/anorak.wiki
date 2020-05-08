@@ -7,7 +7,3 @@ Anorak is still work-in-progress and there are no binary releases, nor are there
 h2. Running Anorak
 
 See the <code>README</code> for details of building and running Anorak. You will require one or more [[RLT data files|Extended RLT Data File Format]], a set of templates (default templates are provided in <code>src/templates</code>) and an [[XML configuration file|Configuration File Format]] to tie everything together.
-
-h2. Anorak in the Wild
-
-Anorak is currently used to generate all of the content for the "stats.footballpredictions.net":http://stats.footballpredictions.net website.  The site uses a set of custom templates derived from the default Anorak templates.
